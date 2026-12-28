@@ -21,12 +21,16 @@ A PowerShell implementation of the [unix `fortune` program](https://www.wikipedi
 - Optional config based quote pooling.
 	-  Directory independent.
 	-  Arrays of filepaths.
-	-  Supports PSD1, JSON/JSONC, TOML, and YAML.
-- Length and Pattern parameters.
+- Supports the following config types:
+    - PSD1.
+    - JSON/JSONC.
+    - TOML.
+    - YAML.
+- Length and Pattern filtering parameters.
 - Compatible with PowerShell v5.1+.
 - Comment-based help for `Get-Help` parsing.
 
-Example of config.psd1
+Example of `config.psd1`
 ```powershell
 @{
     default = @(
@@ -43,24 +47,34 @@ Example of config.psd1
 ## Parameters
 
 Please read the `Get-Help` for example calls and in-depth parameter descriptions.
+
+### Primary
+
 | Parameter        | Alias   | Action                                                         |
 |:-----------------|:--------|:---------------------------------------------------------------|
-| PRIMARY|
-| File [path]      | f       | Filepath of Fortune file(s) to pool quotes from.|
-| Config [path]    | c       | Config filepath. Should contain groupings of fortune filepaths.<br> Default is current directory + "\fortune_config.psd1".|
-| Group [foo]      | g       | Group to pool from within config file.<br> Default is "default".|
-| SECONDARY|
-| Long [#]         | l       | Only use quotes longer than the length specified.|
-| Short [#]        | s       | Only use quotes shorter than the length specified.|
-| Length [#]       | n/ls    | Only use quotes that are exactly the length given.|
-| Match [pattern]  | m/regex | Print all quotes matching the regex pattern given.|
-| Percentage       | p       | Print filepaths of Fortune files and percentages.|
-| Seed [#]         |         | Sets seed for randomization.|
-| Equidistribution | e       | Distribute equal probability among the selected Fortune files.|
-| Wait             | w       | Waits before exiting after printing single fortune.|
-| UTILITY|
-| Version          | v       | Print version info and exit.|
-| Help             | h       | Print help info and exit.|
+| `-File [path]`   | `f`     | Filepath of Fortune file(s) to pool quotes from. Wildcards supported.|
+| `-Config [path]` | `c`     | Config filepath. Should contain groupings of fortune filepaths.<br> Default is current directory + "\fortune_config.psd1".<br> |
+| `-Group [name]`  | `g`     | Group to pool from within config file.<br> Default is `default`.|
+
+### Secondary
+
+| Parameter          | Alias     | Action                                                         |
+|:-------------------|:----------|:---------------------------------------------------------------|
+| `-Long [#]`        | `l`       | Only use quotes longer than the length specified.|
+| `-Short [#]`       | `s`       | Only use quotes shorter than the length specified.|
+| `-Length [#]`      | `n/ls`    | Only use quotes that are exactly the length given.|
+| `-Match [pattern]` | `m/regex` | Print all quotes matching the regex pattern given.|
+| `-Percentage`      | `p`       | Print filepaths of Fortune files and percentages.|
+| `-Seed [#]`        |           | Sets seed for randomization.|
+| `-Equidistribution`| `e`       | Distribute equal probability among the selected Fortune files.|
+| `-Wait`            | `w`       | Waits before exiting after printing a single fortune.|
+
+### Utility
+
+| Parameter        | Alias   | Action                                                         |
+|:-----------------|:--------|:---------------------------------------------------------------|
+| `-Version`       | `v`     | Print version info and exit.|
+| `-Help`          | `h`     | Print help info and exit.|
 
 ## Dependencies
 - Usage of a TOML config file requires [PSToml](https://github.com/jborean93/PSToml) and PowerShell v5.1+.
