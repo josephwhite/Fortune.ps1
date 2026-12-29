@@ -23,7 +23,7 @@
     - YAML (Yet Another Markup Language / YAML Ain't Markup Language)
     - PSD1 (PowerShell data file)
 
-    If absent and using the Group flag (-Group, -g), config will be checked for in ($PSScriptRoot + "\fortune_config.psd1").
+    If absent and using the Group flag (-Group, -g), config will be checked for in `fortune_config.psd1`.
     Config will be ignored if using File flag (-File, -f).
     Config file must contain a grouping labelled "default" if no Group flag is provided.
 
@@ -212,7 +212,7 @@ param(
     [Parameter()]
     [Alias("c")]
     [AllowEmptyString()]
-    [string]$Config = $PSScriptRoot + '\fortune_config.psd1',
+    [string]$Config = [System.IO.Path]::Combine($PSScriptRoot, 'fortune_config.psd1'),
 
     [Parameter()]
     [Alias("l")]
@@ -378,6 +378,10 @@ function Get-FortuneFromFileCollection {
     $FilesInGroup = $ConfigObj.$Tag
     $fortunes_from_files = @()
     foreach ($path in $FilesInGroup) {
+        # Try to support relative paths
+        if (-not [System.IO.Path]::IsPathRooted($path)) {
+            $path = [System.IO.Path]::Combine($PSScriptRoot, $path)
+        }
         $fortunes_from_files_buffer = Get-FortuneFromFile -FortuneFile $path -Group $Tag
         $fortunes_from_files += $fortunes_from_files_buffer
     }

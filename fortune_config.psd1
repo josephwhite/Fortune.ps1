@@ -1,5 +1,5 @@
 @{
     default = @(
-        "$PSScriptRoot\fortunes\*"
+        'fortunes/*'
     )
 }

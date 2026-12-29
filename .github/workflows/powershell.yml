@@ -33,13 +33,13 @@ jobs:
       # Private repository permission to get the Action run status
       actions: read
 
-    # Run on multiple operating systems
-    #   platform  = Operating System for Github Action (https://github.com/actions/runner-images)
-    #   pestertag = Pester Tag for platform specific testing (https://pester.dev/docs/usage/tags)
-    #   shell     = PowerShell executable (Windows PowerShell vs Powershell v6+)
     strategy:
       max-parallel: 6
       matrix:
+          # Run on multiple operating systems
+          #   platform  = Operating System for Github Action (https://github.com/actions/runner-images)
+          #   pestertag = Pester Tag for platform specific testing (https://pester.dev/docs/usage/tags)
+          #   shell     = PowerShell executable (Windows PowerShell vs Powershell v6+)
           info:
             - platform: "windows-latest"
               pestertag: "WindowsOnly"
@@ -50,15 +50,18 @@ jobs:
             - platform: "macos-latest"
               pestertag: "MacosOnly"
               shell: "pwsh"
+            - platform: "ubuntu-latest"
+              pestertag: "LinuxOnly"
+              shell: "pwsh"
+          # Run with varied dependency version of PSToml (https://github.com/jborean93/PSToml)
           dependency-pstoml:
             - version: "0.3.1"
             - version: "0.4.0"
             - version: "0.5.0"
+          # Run with varied dependency version of powershell-yaml (https://github.com/cloudbase/powershell-yaml)
           dependency-powershell-yaml:
             - version: "0.4.7"
             - version: "0.4.12"
-
-            #platform: [windows-latest, macos-latest, ubuntu-latest]
 
     runs-on: ${{ matrix.info.platform }}
 
@@ -80,7 +83,7 @@ jobs:
       - name: Run PSScriptAnalyzer
         uses: microsoft/psscriptanalyzer-action@v1.1
         with:
-          path: .\
+          path: .
           recurse: true
           output: psscriptanalyzer-results-${{ matrix.info.platform }}-${{ env.BUILD_UUID }}.sarif
 

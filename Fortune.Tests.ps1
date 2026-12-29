@@ -19,7 +19,7 @@ l0l -- lma0 even.
 
 Describe 'FortuneConfig Class' -Tag "WindowsOnly", "MacosOnly" {
     BeforeEach {
-        . $PSCommandPath.Replace('.Tests.ps1', '.ps1') -Version | Out-Null
+        . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")) -Version | Out-Null
     }
     It 'Creates a Hashtable (TOML)' {
         $path_toml = [System.IO.Path]::Combine($PSScriptRoot, "configs", "example_config.toml")
@@ -67,7 +67,7 @@ Describe 'FortuneConfig Class' -Tag "WindowsOnly", "MacosOnly" {
 
 Describe 'Get-FortuneReadoutTime' -Tag "WindowsOnly", "MacosOnly" {
     BeforeEach {
-        . $PSCommandPath.Replace('.Tests.ps1', '.ps1') -Version | Out-Null
+        . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")) -Version | Out-Null
     }
     It 'Uses Length' {
         $wait_time = Get-FortuneReadoutTime -Length 200
@@ -85,7 +85,7 @@ Describe 'Get-FortuneReadoutTime' -Tag "WindowsOnly", "MacosOnly" {
 
 Describe 'Get-FortuneFromFile' -Tag "WindowsOnly", "MacosOnly" {
     BeforeEach {
-        . $PSCommandPath.Replace('.Tests.ps1', '.ps1') -Version | Out-Null
+        . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")) -Version | Out-Null
     }
     It 'Gets Fortunes from file path' {
         $path = [System.IO.Path]::Combine($PSScriptRoot, "fortunes", "example_fortunes.txt")
@@ -119,7 +119,7 @@ Describe 'Get-FortuneFromFile' -Tag "WindowsOnly", "MacosOnly" {
 
 Describe 'Get-FortuneFromFileCollection' -Tag "WindowsOnly", "MacosOnly" {
     BeforeEach {
-        . $PSCommandPath.Replace('.Tests.ps1', '.ps1') -Version | Out-Null
+        . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")) -Version | Out-Null
     }
     Context "TOML" {
         BeforeEach {
@@ -235,7 +235,7 @@ example:
 
 Describe 'Select-FortunesByLength' -Tag "WindowsOnly", "MacosOnly" {
     BeforeEach {
-        . $PSCommandPath.Replace('.Tests.ps1', '.ps1') -Version | Out-Null
+        . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")) -Version | Out-Null
         $path = [System.IO.Path]::Combine($PSScriptRoot, "fortunes", "example_fortunes.txt")
         $script:f = Get-FortuneFromFile -FortuneFile $path
     }
@@ -282,7 +282,7 @@ Describe 'Select-FortunesByLength' -Tag "WindowsOnly", "MacosOnly" {
 
 Describe 'Select-FortunesByPattern' -Tag "WindowsOnly", "MacosOnly" {
     BeforeEach {
-        . $PSCommandPath.Replace('.Tests.ps1', '.ps1') -Version | Out-Null
+        . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")) -Version | Out-Null
         $path = [System.IO.Path]::Combine($PSScriptRoot, "fortunes", "example_fortunes.txt")
         $script:f = Get-FortuneFromFile -FortuneFile $path
     }
@@ -309,7 +309,7 @@ Describe 'Select-FortunesByPattern' -Tag "WindowsOnly", "MacosOnly" {
 
 Describe 'Select-FortunesByPath' -Tag "WindowsOnly", "MacosOnly" {
     BeforeEach {
-        . $PSCommandPath.Replace('.Tests.ps1', '.ps1') -Version | Out-Null
+        . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")) -Version | Out-Null
         $path = [System.IO.Path]::Combine($PSScriptRoot, "fortunes", "example_fortunes.txt")
         $script:f = Get-FortuneFromFile -FortuneFile $path
     }
@@ -327,7 +327,7 @@ Describe 'Select-FortunesByPath' -Tag "WindowsOnly", "MacosOnly" {
 
 Describe 'Show-Fortune' -Tag "WindowsOnly", "MacosOnly" {
     BeforeEach {
-        . $PSCommandPath.Replace('.Tests.ps1', '.ps1') -Version | Out-Null
+        . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")) -Version | Out-Null
         $path = [System.IO.Path]::Combine($PSScriptRoot, "fortunes", "example_fortunes.txt")
         $script:f = Get-FortuneFromFile -FortuneFile $path
     }
@@ -356,7 +356,7 @@ Describe 'Show-Fortune' -Tag "WindowsOnly", "MacosOnly" {
 }
 Describe 'Show-PossibleFortuneList' -Tag "WindowsOnly", "MacosOnly" {
     BeforeEach {
-        . $PSCommandPath.Replace('.Tests.ps1', '.ps1') -Version | Out-Null
+        . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")) -Version | Out-Null
         $path = [System.IO.Path]::Combine($PSScriptRoot, "fortunes", "example_fortunes.txt")
         $script:f = Get-FortuneFromFile -FortuneFile $path
     }
@@ -372,7 +372,7 @@ Describe 'Show-PossibleFortuneList' -Tag "WindowsOnly", "MacosOnly" {
 
 Describe 'Show-FortunePercentageByFile' -Tag "WindowsOnly", "MacosOnly" {
     BeforeEach {
-        . $PSCommandPath.Replace('.Tests.ps1', '.ps1') -Version | Out-Null
+        . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")) -Version | Out-Null
         $path = [System.IO.Path]::Combine($PSScriptRoot, "fortunes", "example_fortunes.txt")
         $script:f = Get-FortuneFromFile -FortuneFile $path
     }
@@ -394,7 +394,7 @@ Describe 'Show-FortunePercentageByFile' -Tag "WindowsOnly", "MacosOnly" {
 
 Describe 'Fortune.ps1' -Tag "WindowsOnly", "MacosOnly", "LinuxOnly" {
     BeforeEach {
-        $script:script_path = $PSCommandPath.Replace('.Tests.ps1', '.ps1')
+        $script:script_path = [System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1")
     }
     Context 'Util' {
         It 'Outputs Version' {
@@ -416,7 +416,7 @@ Describe 'Fortune.ps1' -Tag "WindowsOnly", "MacosOnly", "LinuxOnly" {
             [string]$script_output[3] | Should -Be "0 fortune(s) matching pattern LOL"
         }
         It 'Outputs nothing when dot sourcing' {
-            $script_output = . $PSCommandPath.Replace('.Tests.ps1', '.ps1')
+            $script_output = . ([System.IO.Path]::Combine($PSScriptRoot, "fortune.ps1"))
             $script_output | Should -Be $Null
         }
     }
